@@ -1,0 +1,13 @@
+gatewayAPI:
+  enabled: true
+  hostNetwork:
+    # Can be enabled to test locally before installing metalLB
+    enabled: false
+hubble:
+  relay:
+    enabled: true
+  ui:
+    enabled: false
+k8sServiceHost: 192.168.97.5 # !!IMPORTANT!! Replace this with the controller nodes IP. kubectl get nodes -o wide | grep -v no-kube
+k8sServicePort: 6443
+kubeProxyReplacement: true

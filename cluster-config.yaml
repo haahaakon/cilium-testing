@@ -1,0 +1,34 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: t-cilium-001
+nodes:
+- role: control-plane
+- role: worker
+  extraPortMappings:
+  - containerPort: 31880
+    hostPort: 31880
+    listenAddress: "127.0.0.1"
+    protocol: TCP
+  - containerPort: 31881
+    hostPort: 31881
+    listenAddress: "127.0.0.1"
+    protocol: TCP
+  - containerPort: 31882
+    hostPort: 31882
+    listenAddress: "127.0.0.1"
+    protocol: TCP
+  - containerPort: 31883
+    hostPort: 31883
+    listenAddress: "127.0.0.1"
+    protocol: TCP
+  - containerPort: 31884
+    hostPort: 31884
+    listenAddress: "127.0.0.1"
+    protocol: TCP
+- role: worker
+- role: worker
+networking:
+  kubeProxyMode: none
+  disableDefaultCNI: true
+  podSubnet: "10.20.0.0/16"
+  serviceSubnet: "10.21.0.0/16"
